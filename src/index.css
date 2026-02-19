@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* VARIES Vault — Windows 11 Fluent Dark Theme */
+    --background: 222 47% 8%;
+    --foreground: 210 40% 96%;
+
+    --card: 222 44% 11%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 44% 11%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 43 85% 55%;
+    --primary-foreground: 222 47% 8%;
+
+    --secondary: 222 30% 18%;
+    --secondary-foreground: 210 40% 90%;
+
+    --muted: 222 25% 15%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 0 72% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 20% 20%;
+    --input: 222 20% 20%;
+    --ring: 43 85% 55%;
+
+    --radius: 0.75rem;
+
+    /* VARIES custom tokens */
+    --vault-gold: 43 85% 55%;
+    --vault-gold-dim: 43 60% 35%;
+    --vault-crimson: 0 72% 50%;
+    --vault-navy: 222 47% 8%;
+    --vault-navy-light: 222 35% 16%;
+    --vault-steel: 215 15% 70%;
+    --vault-surface: 222 40% 12%;
+    --vault-surface-hover: 222 35% 16%;
+    --vault-acrylic: 222 44% 11% / 0.7;
+    --vault-glow: 43 85% 55% / 0.15;
+
+    --sidebar-background: 222 47% 6%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 43 85% 55%;
+    --sidebar-primary-foreground: 222 47% 8%;
+    --sidebar-accent: 222 30% 18%;
+    --sidebar-accent-foreground: 210 40% 90%;
+    --sidebar-border: 222 20% 18%;
+    --sidebar-ring: 43 85% 55%;
+  }
+
+  /* Light theme */
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 98%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 98%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 43 85% 55%;
+    --primary-foreground: 222 47% 8%;
+
+    --secondary: 222 14% 91%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 222 14% 85%;
+    --muted-foreground: 215 20% 45%;
+
+    --accent: 0 84% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 14% 88%;
+    --input: 222 14% 91%;
+    --ring: 43 85% 55%;
+
+    --radius: 0.75rem;
+
+    /* VARIES custom tokens - light variant */
+    --vault-gold: 43 85% 55%;
+    --vault-gold-dim: 43 85% 45%;
+    --vault-crimson: 0 84% 60%;
+    --vault-navy: 222 47% 11%;
+    --vault-navy-light: 222 20% 85%;
+    --vault-steel: 215 20% 45%;
+    --vault-surface: 222 14% 95%;
+    --vault-surface-hover: 222 14% 91%;
+    --vault-acrylic: 0 0% 100% / 0.7;
+    --vault-glow: 43 85% 55% / 0.1;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 43 85% 55%;
+    --sidebar-primary-foreground: 222 47% 8%;
+    --sidebar-accent: 222 14% 91%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 222 14% 88%;
+    --sidebar-ring: 43 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer utilities {
+  .acrylic {
+    background: hsl(var(--vault-acrylic));
+    backdrop-filter: blur(20px) saturate(1.8);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  }
+
+  .acrylic-heavy {
+    background: hsl(222 44% 11% / 0.85);
+    backdrop-filter: blur(40px) saturate(2);
+    -webkit-backdrop-filter: blur(40px) saturate(2);
+  }
+
+  .vault-glow {
+    box-shadow: 0 0 30px hsl(var(--vault-glow)), 0 4px 20px hsl(222 47% 8% / 0.5);
+  }
+
+  .vault-glow-sm {
+    box-shadow: 0 0 15px hsl(var(--vault-glow)), 0 2px 10px hsl(222 47% 8% / 0.3);
+  }
+
+  .vault-shadow {
+    box-shadow: 0 8px 32px hsl(222 47% 4% / 0.6), 0 2px 8px hsl(222 47% 4% / 0.3);
+  }
+
+  .text-vault-gold {
+    color: hsl(var(--vault-gold));
+  }
+
+  .text-vault-steel {
+    color: hsl(var(--vault-steel));
+  }
+
+  .bg-vault-surface {
+    background-color: hsl(var(--vault-surface));
+  }
+
+  .border-vault-gold {
+    border-color: hsl(var(--vault-gold));
+  }
+
+  .fluent-input {
+    @apply rounded-lg border border-border bg-secondary/50 px-4 py-3 text-foreground transition-all duration-200;
+  }
+
+  .fluent-input:focus {
+    @apply border-primary ring-1 ring-primary outline-none;
+  }
+
+  .fluent-btn-primary {
+    @apply rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition-all duration-200;
+  }
+
+  .fluent-btn-primary:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+  }
+
+  .fluent-btn-secondary {
+    @apply rounded-lg border border-border bg-secondary px-6 py-3 font-medium text-secondary-foreground transition-all duration-200;
+  }
+
+  .fluent-btn-secondary:hover {
+    @apply bg-muted;
+  }
+
+  .teller-card {
+    @apply acrylic rounded-2xl border border-border p-6 vault-shadow;
+  }
+}
